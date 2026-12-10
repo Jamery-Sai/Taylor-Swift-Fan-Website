@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -28,111 +29,285 @@
         p {
             padding: 5px;
         }
-		.main-title {
-    background-image: url("images/TaylorHeader.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    padding: 65px 10px;
-    color: white;
-    text-align: center;
-    font-size: 38px;
-}
+
+        .main-title {
+            background-image: url("images/TaylorHeader.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 65px 10px;
+            color: white;
+            text-align: center;
+            font-size: 38px;
+        }
+
+        /* Welcome Screen */
+        #welcomeScreen {
+            text-align: center;
+            background-image: url("images/Taylor1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 70vh;
+            padding: 60px 20px;
+            margin: 20px auto;
+            border: 3px solid purple;
+        }
+
+        #welcomeScreen h1 {
+            color: white;
+            font-size: 38px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        #welcomeScreen p {
+            color: white;
+            font-size: 20px;
+            text-shadow: 1px 1px 4px black;
+        }
+
+        /* Buttons */
+        button {
+            background-color: darkmagenta;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: purple;
+        }
+
+        /* Personal Welcome Message */
+        #welcomeMessage {
+            display: none;
+            background-color: lavenderblush;
+            padding: 20px;
+            margin: 20px auto;
+            border: 2px solid purple;
+            max-width: 600px;
+        }
+
+        #welcomeMessage p {
+            color: darkmagenta;
+            text-shadow: none;
+        }
+
+        /* Hide Home Page Initially */
+        #homeContent {
+            display: none;
+        }
+
+        /* Taylor Swift Quiz */
+        #quiz {
+            background-color: #F5E6F5;
+            border: 2px solid purple;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        #quiz button {
+            margin: 5px;
+        }
+
+        #quizResult {
+            color: darkmagenta;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+        }
     </style>
 
     <script>
-function welcomeVisitor() {
-    var name = prompt("Hi, Swiftie! What is your name?");
 
-    if (name != null && name != "") {
-        alert("Hey, " + name + "! 💜\n\nWelcome to A Journey Through Her Music!\n\n✨ Explore Taylor's albums, discover her songwriting, and relive the magic of The Eras Tour!\n\nEnjoy your journey, Swiftie!");
-    }
-}
-</script>
+        /* Function 1: Show Personal Welcome Message */
+        function showWelcome() {
+            var name = prompt("Hi, Swiftie! What is your name?");
+
+            if (name != null && name != "") {
+                document.getElementById("welcomeText").innerHTML =
+                    "Hey, " + name + "! 💜 Welcome to A Journey Through Her Music! " +
+                    "Explore Taylor's albums, discover her songwriting, " +
+                    "and relive the magic of The Eras Tour. Enjoy your journey, Swiftie!";
+
+                document.getElementById("welcomeMessage").style.display = "block";
+
+                document.getElementById("welcomeButton").style.display = "none";
+            }
+            else {
+                alert("No worries! You can enter whenever you are ready, Swiftie!");
+            }
+        }
+
+        /* Function 2: Enter the Website */
+        function enterWebsite() {
+            document.getElementById("welcomeScreen").style.display = "none";
+            document.getElementById("homeContent").style.display = "block";
+        }
+
+        /* Function 3: Taylor Swift Quiz */
+        function checkAnswer() {
+            var answer = prompt("Which Taylor Swift album includes the song Cruel Summer?");
+
+            if (answer != null && answer.toLowerCase() == "lover") {
+                document.getElementById("quizResult").innerHTML =
+                    "Correct! 🎉 Cruel Summer is from the Lover album. Great job, Swiftie! 💜";
+            }
+            else if (answer != null && answer != "") {
+                document.getElementById("quizResult").innerHTML =
+                    "Not quite! The correct answer is Lover (2019). Keep learning, Swiftie! 💜";
+            }
+        }
+
+    </script>
 </head>
 
 <body>
 
-    <h1 class="main-title">A Journey Through Her Music</h1>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen">
 
-    <p align="center">
-        <a href="index.html">Home</a> |
-        <a href="about.html">About</a> |
-        <a href="projects.html">Albums</a> |
-        <a href="proj1.html">Songwriting</a> |
-        <a href="blog.html">Blog</a> |
-        <a href="singlepost.html">The Eras Tour</a> |
-        <a href="contact.html">Contact</a>
-    </p>
+        <h1>A Journey Through Her Music</h1>
 
-    <h2>A Special Welcome</h2>
+        <p>
+            Welcome to the Swiftie World! 💜
+        </p>
 
-    <p>Click the button to receive a welcome message.</p>
+        <p>
+            Discover Taylor Swift's music, albums, stories,
+            and unforgettable moments.
+        </p>
 
-    <button onclick="welcomeVisitor()">Enter the Swiftie World! 💜</button>
+        <button id="welcomeButton" onclick="showWelcome()">
+            Welcome, Swiftie! 💜
+        </button>
 
-    <hr>
+        <!-- Personal Welcome Message -->
+        <div id="welcomeMessage">
 
-    <h2>Welcome to My Website!</h2>
+            <h2>A Special Message for You!</h2>
 
-    <img src="images/Taylor.jpg"
-         alt="Taylor Swift"
-         width="300">
+            <p id="welcomeText"></p>
 
-    <p>
-        Welcome to my website! A Journey Through Her Music
-        is dedicated to Taylor Swift, an internationally
-        recognized singer and songwriter. Here, I share
-        information about her life, music, career,
-        achievements, and interesting facts.
-    </p>
+            <button onclick="enterWebsite()">
+                Enter the Website ✨
+            </button>
 
-    <h2>Why Taylor Swift?</h2>
+        </div>
 
-    <p>
-        I admire Taylor Swift because of her creativity,
-        meaningful lyrics, and ability to connect with people
-        through her music. Her songs tell stories and express
-        different emotions that many listeners can understand.
-        I also appreciate how she continues to explore new
-        musical styles and challenge herself as an artist.
-    </p>
+    </div>
 
-    <h2>Explore My Website</h2>
+    <!-- Actual Home Page -->
+    <div id="homeContent">
 
-    <p>
-        You can learn more about Taylor Swift's background,
-        explore her albums, discover interesting facts about
-        her life, and read about some of her most memorable
-        performances and achievements.
-    </p>
+        <h1 class="main-title">A Journey Through Her Music</h1>
 
-    <p>
-        I hope you enjoy exploring my website!
-    </p>
+        <p align="center">
+    <a href="index.html">Welcome</a> |
+    <a href="about.html">Taylor's Story</a> |
+    <a href="projects.html">Discography</a> |
+    <a href="proj1.html">Songwriting</a> |
+    <a href="blog.html">Swiftie News</a> |
+    <a href="singlepost.html">The Eras Experience</a> |
+    <a href="contact.html">Connect</a>
+</p>
 
-    <h2>Visit Taylor Swift's Official Website</h2>
+        <h2>Welcome to My Website!</h2>
 
-    <p>
-        <a href="https://www.taylorswift.com/">
-            Taylor Swift Official Website
-        </a>
-    </p>
+        <img src="images/Taylor.jpg"
+             alt="Taylor Swift"
+             width="300">
 
-    <hr>
-	
-	<footer>
-    <p>
-        Original Template:
-        <a href="https://freewebsitetemplates.com/preview/space-science/">
-            Space Science Website Template
-        </a>
-    </p>
+        <p>
+            Welcome to my website! A Journey Through Her Music
+            is dedicated to Taylor Swift, an internationally
+            recognized singer and songwriter. Here, I share
+            information about her life, music, career,
+            achievements, and interesting facts.
+        </p>
 
-    <footer>
-    <p>Student ID: 25229576</p>
-    <p>Name: Sai Hseng Hark</p>
-</footer>
+        <h2>Why Taylor Swift?</h2>
+
+        <p>
+            I admire Taylor Swift because of her creativity,
+            meaningful lyrics, and ability to connect with people
+            through her music. Her songs tell stories and express
+            different emotions that many listeners can understand.
+            I also appreciate how she continues to explore new
+            musical styles and challenge herself as an artist.
+        </p>
+
+        <hr>
+
+        <!-- Taylor Swift Quiz -->
+        <div id="quiz">
+
+            <h2>How Well Do You Know Taylor Swift? 💜</h2>
+
+            <p>
+                Let's have a little quiz! Test your knowledge
+                of Taylor's music.
+            </p>
+
+            <p>
+                Which Taylor Swift album includes the song
+                "Cruel Summer"?
+            </p>
+
+            <button onclick="checkAnswer()">
+                Try the Quiz! 🎵
+            </button>
+
+            <p id="quizResult"></p>
+
+        </div>
+
+        <hr>
+
+        <h2>Explore My Website</h2>
+
+        <p>
+            You can learn more about Taylor Swift's background,
+            explore her albums, discover interesting facts about
+            her life, and read about some of her most memorable
+            performances and achievements.
+        </p>
+
+        <p>
+            I hope you enjoy exploring my website!
+        </p>
+
+        <h2>Visit Taylor Swift's Official Website</h2>
+
+        <p>
+            <a href="https://www.taylorswift.com/">
+                Taylor Swift Official Website
+            </a>
+        </p>
+
+        <hr>
+
+        <footer>
+
+            <p>
+                Original Template:
+                <a href="https://freewebsitetemplates.com/preview/space-science/">
+                    Space Science Website Template
+                </a>
+            </p>
+
+            <p>Student ID: 25229576</p>
+            <p>Name: Sai Hseng Hark</p>
+
+        </footer>
+
+    </div>
 
 </body>
 </html>
