@@ -28,21 +28,32 @@
         p {
             padding: 5px;
         }
+		.main-title {
+    background-image: url("images/TaylorHeader.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 65px 10px;
+    color: white;
+    text-align: center;
+    font-size: 38px;
+}
     </style>
 
     <script>
-	    function welcomeVisitor() {
-            var name = prompt("What is your name?");
-            if (name != null && name != "") {
-                alert("Welcome " + name + "! Enjoy my Taylor Swift Fan Website!");
-            }
-        }
-    </script>
+function welcomeVisitor() {
+    var name = prompt("Hi, Swiftie! What is your name?");
+
+    if (name != null && name != "") {
+        alert("Hey, " + name + "! 💜\n\nWelcome to A Journey Through Her Music!\n\n✨ Explore Taylor's albums, discover her songwriting, and relive the magic of The Eras Tour!\n\nEnjoy your journey, Swiftie!");
+    }
+}
+</script>
 </head>
 
 <body>
 
-    <h1>A Journey Through Her Music</h1>
+    <h1 class="main-title">A Journey Through Her Music</h1>
 
     <p align="center">
         <a href="index.html">Home</a> |
@@ -58,7 +69,7 @@
 
     <p>Click the button to receive a welcome message.</p>
 
-    <button onclick="welcomeVisitor()">Click Here</button>
+    <button onclick="welcomeVisitor()">Enter the Swiftie World! 💜</button>
 
     <hr>
 
